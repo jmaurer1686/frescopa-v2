@@ -34,8 +34,12 @@
 }
 
 /* text sits on a dark fade when there is a photo behind it */
-.plp-ad-card--image {
-  color: var(--crema);
+main .plp-ad-card:is(.plp-ad-card--image, .plp-ad-card--roast, .plp-ad-card--green) {
+  color: #fff;
+}
+
+main .plp-ad-card:is(.plp-ad-card--amber, .plp-ad-card--crema):not(.plp-ad-card--image) {
+  color: var(--roast);
 }
 
 .plp-ad-card--image::after {
@@ -58,6 +62,7 @@
 
 .plp-ad-headline {
   margin: 0;
+  color: inherit;
   font-family: var(--heading-font-family);
   font-size: 2.4rem;
   font-weight: 600;
@@ -66,6 +71,7 @@
 
 .plp-ad-text {
   margin: 0;
+  color: inherit;
   font-size: 1.5rem;
   line-height: 1.4;
 }
