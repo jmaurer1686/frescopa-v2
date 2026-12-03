@@ -31,6 +31,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  transition: transform 0.4s ease;
 }
 
 /* text sits on a dark fade when there is a photo behind it */
@@ -76,23 +77,23 @@ main .plp-ad-card:is(.plp-ad-card--amber, .plp-ad-card--crema):not(.plp-ad-card-
   line-height: 1.4;
 }
 
-.plp-ad-button {
-  margin-top: 6px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: var(--amber);
-  color: var(--roast);
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.plp-ad-card--amber
+
+/* the whole tile is the link */
+a.plp-ad-card {
+  cursor: pointer;
 }
 
-.plp-ad-card--amber .plp-ad-button {
-  background: var(--roast);
-  color: var(--crema);
+a.plp-ad-card:hover > img {
+  transform: scale(1.04);
 }
 
-a.plp-ad-card:not(.plp-ad-card--amber):hover .plp-ad-button {
-  background: var(--amber-hover);
+a.plp-ad-card:hover .plp-ad-headline {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+a.plp-ad-card:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
 }

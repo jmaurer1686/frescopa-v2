@@ -4,6 +4,8 @@
 
 The PLP Ad block injects an advertisement tile, with an image and text, into the product list of any page that has a Product List Page block. Each ad takes the place of one product slot. The product that was in that slot, and every product after it, moves down one place, so no product is hidden or replaced. Positions count tiles rather than columns, so an ad stays in the same slot whether the grid shows 2, 3 or 4 products per row.
 
+There is no separate button: the whole tile is the link.
+
 The authored block is configuration only. It hides itself, and the ad appears inside the product grid.
 
 ## Integration
@@ -18,8 +20,7 @@ Add the block to the same page as the Product List Page block (before or after i
 | `image` | image | none | Picture shown behind the text | No | Without an image the tile uses a solid color from `theme` |
 | `headline` | string | none | Large heading on the tile | No | |
 | `text` | string | none | Supporting line under the headline | No | |
-| `link` | link | none | Where the ad goes when clicked | No | Makes the whole tile a link |
-| `button` | string | none | Label for the button shown on the tile | No | The button is visual; the whole tile is the link |
+| `link` | link | none | Where the ad goes when clicked | No | The whole tile is the link: clicking the image or text goes to this URL, and hovering zooms the image slightly |
 | `theme` | string | `roast` | Tile color: `roast`, `green`, `amber` or `crema` | No | Sets the background and text color; with an image, the image covers the background and a dark fade is added for white text |
 
 ### Themes
@@ -40,7 +41,6 @@ Add the block to the same page as the Product List Page block (before or after i
 | headline | Gifts for every ritual |
 | text | Beautifully wrapped coffee, tea and gear, ready to give. |
 | link | /gifts |
-| button | Shop gifts |
 | theme | roast |
 
 ### Using more than one ad

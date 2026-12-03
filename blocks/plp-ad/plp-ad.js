@@ -10,7 +10,6 @@ import { readBlockConfig } from '../../scripts/aem.js';
  *   | headline  | Gifts for every ritual       |   optional
  *   | text      | Wrapped and ready to ship.   |   optional
  *   | link      | /gifts                       |   optional (makes the whole tile a link)
- *   | button    | Shop gifts                   |   optional label shown on the tile
  *   | theme     | roast                        |   roast (default), green, amber or crema
  *
  * The ad takes one slot. The product that was there (and every product after it)
@@ -60,7 +59,7 @@ function buildAd(cfg) {
   link.className = `${AD_CLASS} ${AD_CLASS}--${cfg.theme}${cfg.image ? ` ${AD_CLASS}--image` : ''}`;
   if (cfg.link) {
     link.href = cfg.link;
-    link.setAttribute('aria-label', cfg.headline || cfg.button || 'Promotion');
+    link.setAttribute('aria-label', cfg.headline || cfg.text || 'Promotion');
   }
   if (cfg.image) {
     const img = document.createElement('img');
@@ -82,12 +81,6 @@ function buildAd(cfg) {
     t.className = 'plp-ad-text';
     t.textContent = cfg.text;
     body.append(t);
-  }
-  if (cfg.button) {
-    const b = document.createElement('span');
-    b.className = 'plp-ad-button';
-    b.textContent = cfg.button;
-    body.append(b);
   }
   link.append(body);
   return link;
@@ -115,7 +108,6 @@ export default function decorate(block) {
     image: image || '',
     headline: text(config.headline),
     text: text(config.text),
-    button: text(config.button),
     link: link || '',
   };
 
