@@ -48,7 +48,7 @@ main .plp-ad-card:is(.plp-ad-card--amber, .plp-ad-card--crema):not(.plp-ad-card-
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(to top, rgb(33 18 8 / 88%) 0%, rgb(33 18 8 / 55%) 45%, rgb(33 18 8 / 0%) 80%);
+  background: linear-gradient(to top, rgb(33 18 8 / 78%) 0%, rgb(33 18 8 / 40%) 42%, rgb(33 18 8 / 0%) 72%);
 }
 
 .plp-ad-body {

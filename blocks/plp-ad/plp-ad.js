@@ -10,7 +10,7 @@ import { readBlockConfig } from '../../scripts/aem.js';
  *   | headline  | Gifts for every ritual       |   optional
  *   | text      | Wrapped and ready to ship.   |   optional
  *   | link      | /gifts                       |   optional (makes the whole tile a link)
- *   | theme     | roast                        |   roast (default), green, amber or crema
+ *   | theme     | crema                        |   crema (default), amber, green or roast
  *
  * The ad takes one slot. The product that was there (and every product after it)
  * moves down one place. Positions count tiles, not columns, so it works at any width.
@@ -94,7 +94,7 @@ export default function decorate(block) {
     .split(/[\s,;]+/)
     .map((n) => parseInt(n, 10))
     .filter((n) => n > 0);
-  const theme = ['roast', 'green', 'amber', 'crema'].includes(text(config.theme)) ? text(config.theme) : 'roast';
+  const theme = ['roast', 'green', 'amber', 'crema'].includes(text(config.theme)) ? text(config.theme) : 'crema';
   const image = Array.isArray(config.image) ? config.image[0] : config.image;
   let link = Array.isArray(config.link) ? config.link[0] : config.link;
   if (link) {

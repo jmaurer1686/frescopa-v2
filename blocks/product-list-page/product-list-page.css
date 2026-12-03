@@ -60,6 +60,14 @@
     display: block;
 }
 
+/* filters sit in a soft panel that matches the product cards */
+.block.product-list-page .search__facets > * {
+    padding: 4px 20px 12px;
+    border: 1px solid var(--crema-2);
+    border-radius: 8px;
+    background-color: var(--crema-light);
+}
+
 .block.product-list-page .search__product-sort {
     grid-area: product-sort;
     margin-block-end: var(--spacing-small);
@@ -139,14 +147,17 @@
     color: var(--roast);
 }
 
-/* Ritual look: product cards (roast brown, crema text, amber call to action) */
+/* Ritual look: product cards (light crema, brown text, green price, amber call to action) */
 .block.product-list-page .dropin-product-item-card {
-    background-color: var(--roast-2);
-    color: var(--crema);
+    overflow: hidden;
+    border: 1px solid var(--crema-2);
+    border-radius: 8px;
+    background-color: var(--crema-light);
+    color: var(--ink);
 }
 
 .block.product-list-page .dropin-product-item-card a:any-link:not(.dropin-button) {
-    color: var(--crema);
+    color: var(--ink);
     font-family: var(--heading-font-family);
     font-size: 2rem;
     font-weight: 600;
@@ -155,12 +166,12 @@
 }
 
 .block.product-list-page .dropin-product-item-card a:any-link:not(.dropin-button):hover {
-    color: var(--amber);
+    color: var(--green);
     text-decoration: none;
 }
 
 .block.product-list-page .dropin-product-item-card .dropin-price {
-    color: var(--amber);
+    color: var(--green);
     font-size: 1.5rem;
     font-weight: 600;
     letter-spacing: 0.02em;

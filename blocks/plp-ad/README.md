@@ -21,16 +21,16 @@ Add the block to the same page as the Product List Page block (before or after i
 | `headline` | string | none | Large heading on the tile | No | |
 | `text` | string | none | Supporting line under the headline | No | |
 | `link` | link | none | Where the ad goes when clicked | No | The whole tile is the link: clicking the image or text goes to this URL, and hovering zooms the image slightly |
-| `theme` | string | `roast` | Tile color: `roast`, `green`, `amber` or `crema` | No | Sets the background and text color; with an image, the image covers the background and a dark fade is added for white text |
+| `theme` | string | `crema` | Tile color: `crema`, `amber`, `green` or `roast` | No | Sets the background and text color; with an image, the image covers the background and a dark fade is added for white text |
 
 ### Themes
 
 | Theme | Background | Text |
 |-------|------------|------|
-| `roast` | Dark brown | White |
-| `green` | Deep green | White |
+| `crema` (default) | Warm tan | Dark brown |
 | `amber` | Golden yellow | Dark brown |
-| `crema` | Warm tan | Dark brown |
+| `green` | Deep green | White |
+| `roast` | Dark brown | White |
 
 ### Example
 
@@ -41,7 +41,7 @@ Add the block to the same page as the Product List Page block (before or after i
 | headline | Gifts for every ritual |
 | text | Beautifully wrapped coffee, tea and gear, ready to give. |
 | link | /gifts |
-| theme | roast |
+| theme | crema |
 
 ### Using more than one ad
 
