@@ -215,6 +215,17 @@
 
 /* stylelint-enable no-descending-specificity */
 
+/* Product grid: as many tiles per row as fit (4 on a 13" screen), 2 on phones */
+.block.product-list-page .product-discovery-product-list__grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+}
+
+@media only screen and (max-width: 767px) {
+    .block.product-list-page .product-discovery-product-list__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 /* Empty State */
 
 .block.product-list-page.product-list-page--empty .search__wrapper {
