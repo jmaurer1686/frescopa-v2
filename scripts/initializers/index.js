@@ -3,7 +3,7 @@ import { getCookie } from '@dropins/tools/lib.js';
 import { events } from '@dropins/tools/event-bus.js';
 import { initializers } from '@dropins/tools/initializer.js';
 import { isAemAssetsEnabled } from '@dropins/tools/lib/aem/assets.js';
-import { getConfigValue, getRootPath } from '@dropins/tools/lib/aem/configs.js';
+import { getConfigValue, getHeaders, getRootPath } from '@dropins/tools/lib/aem/configs.js';
 import { getCustomerData } from '@dropins/storefront-auth/api.js';
 import { CORE_FETCH_GRAPHQL, CS_FETCH_GRAPHQL, fetchPlaceholders } from '../commerce.js';
 
@@ -103,7 +103,13 @@ const setAdobeCommerceOptimizerHeader = (adobeCommerceOptimizer) => {
   if (adobeCommerceOptimizer?.priceBookId) {
     CS_FETCH_GRAPHQL.setFetchGraphQlHeader('AC-Price-Book-ID', adobeCommerceOptimizer.priceBookId);
   } else {
-    CS_FETCH_GRAPHQL.removeFetchGraphQlHeader('AC-Price-Book-ID');
+    // no customer price book: use the one in config.json for this store (e.g. /b2b/)
+    const configured = getHeaders('cs')['AC-Price-Book-ID'];
+    if (configured) {
+      CS_FETCH_GRAPHQL.setFetchGraphQlHeader('AC-Price-Book-ID', configured);
+    } else {
+      CS_FETCH_GRAPHQL.removeFetchGraphQlHeader('AC-Price-Book-ID');
+    }
   }
   events.emit('commerce/customer-context', adobeCommerceOptimizer);
 };

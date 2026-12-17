@@ -190,6 +190,22 @@
     color: var(--roast);
 }
 
+.block.product-list-page .product-discovery-product-actions__add-to-cart .dropin-iconButton--primary {
+    border-color: var(--amber);
+    background-color: var(--amber);
+    color: var(--roast);
+}
+
+.block.product-list-page .product-discovery-product-actions__add-to-cart .dropin-iconButton--primary:hover {
+    border-color: var(--amber-hover);
+    background-color: var(--amber-hover);
+}
+
+.block.product-list-page .product-discovery-product-actions__add-to-cart .dropin-iconButton--primary svg,
+.block.product-list-page .product-discovery-product-actions__add-to-cart .dropin-iconButton--primary svg path {
+    stroke: var(--roast);
+}
+
 .block.product-list-page .product-discovery-product-actions__add-to-cart .dropin-button svg,
 .block.product-list-page .product-discovery-product-actions__add-to-cart .dropin-button svg path {
     stroke: var(--roast);

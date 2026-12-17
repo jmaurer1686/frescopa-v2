@@ -14,6 +14,7 @@ import * as cartApi from '@dropins/storefront-cart/api.js';
 import { tryRenderAemAssetsImage } from '@dropins/tools/lib/aem/assets.js';
 // Event Bus
 import { events } from '@dropins/tools/event-bus.js';
+import { getRootPath } from '@dropins/tools/lib/aem/configs.js';
 // AEM
 import { readBlockConfig } from '../../scripts/aem.js';
 import { fetchPlaceholders, getProductLink } from '../../scripts/commerce.js';
@@ -77,8 +78,8 @@ export default async function decorate(block) {
       sort: searchState?.sort?.length ? searchState.sort : [{ attribute: 'position', direction: 'DESC' }],
       filter: [
         { attribute: 'categoryPath', eq: config.urlpath }, // Add category filter
-        // Always add visibility filter to the request
-        visibilityFilter,
+        // No visibility filter here: the catalog view already limits what is listed, and with the
+        // filter the B2B view returned no facets for coffee. Search pages still use it, below.
         ...userFilters,
       ],
     }).catch(() => {
@@ -104,7 +105,9 @@ export default async function decorate(block) {
   // Badge on the product image: a catalog "badge" attribute wins,
   // then Sale (price drop), then Sold out
   const getBadge = (product) => {
-    const custom = product.attributes?.find((a) => a.name === 'badge')?.value;
+    // promotional badges (e.g. Black Friday) are for the retail store only, not /b2b
+    const custom = getRootPath() === '/'
+      ? product.attributes?.find((a) => a.name === 'badge')?.value : undefined;
     if (custom) return { type: 'custom', label: String(custom) };
     const price = product.price || product.priceRange?.minimum;
     const regular = Number(price?.regular?.amount?.value);
