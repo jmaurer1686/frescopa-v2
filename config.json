@@ -27,6 +27,18 @@
           "rootCategory": "2"
         }
       }
+    },
+    "/b2b/": {
+      "headers": {
+        "cs": {
+          "AC-View-ID": "62c5274f-db9d-4efb-b810-bcde3505757a",
+          "AC-Price-Book-ID": "v2-small-business"
+        }
+      },
+      "analytics": {
+        "store-url": "https://main--frescopa-v2--jmaurer1686.aem.live/b2b/",
+        "view-id": "62c5274f-db9d-4efb-b810-bcde3505757a"
+      }
     }
   }
 }
