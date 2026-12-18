@@ -258,6 +258,28 @@ export default async function decorate(block) {
 
   const navTools = nav.querySelector('.nav-tools');
 
+  /** Language switcher: English (/) and Spanish (/es/), same page. Not shown on /b2b. */
+  const { pathname, search: urlSearch, hash: urlHash } = window.location;
+  if (navTools && !/^\/b2b(\/|$)/.test(pathname)) {
+    const onSpanish = /^\/es(\/|$)/.test(pathname);
+    const rest = pathname.replace(/^\/es(?=\/|$)/, '') || '/';
+    const picker = document.createElement('select');
+    picker.className = 'nav-language';
+    picker.setAttribute('aria-label', 'Language / Idioma');
+    [['en', 'English'], ['es', 'Español']].forEach(([value, text]) => {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = text;
+      option.selected = (value === 'es') === onSpanish;
+      picker.append(option);
+    });
+    picker.addEventListener('change', () => {
+      const target = picker.value === 'es' ? `/es${rest === '/' ? '/' : rest}` : rest;
+      window.location.href = `${target}${urlSearch}${urlHash}`;
+    });
+    navTools.prepend(picker);
+  }
+
   /** Wishlist */
   const wishlist = document.createRange().createContextualFragment(`
      <div class="wishlist-wrapper nav-tools-wrapper">
