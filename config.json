@@ -39,6 +39,18 @@
         "store-url": "https://main--frescopa-v2--jmaurer1686.aem.live/b2b/",
         "view-id": "62c5274f-db9d-4efb-b810-bcde3505757a"
       }
+    },
+    "/es/": {
+      "headers": {
+        "cs": {
+          "AC-View-ID": "05e25d24-f9e5-429a-9f2b-552f6eb581ec"
+        }
+      },
+      "analytics": {
+        "locale": "es-US",
+        "store-url": "https://main--frescopa-v2--jmaurer1686.aem.live/es/",
+        "view-id": "05e25d24-f9e5-429a-9f2b-552f6eb581ec"
+      }
     }
   }
 }
