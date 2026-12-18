@@ -474,6 +474,8 @@ export async function fetchPlaceholders(path) {
 
     // path
     if (path) {
+      // other stores (e.g. /b2b/) start from the default placeholders and override them
+      if (rootPath !== '/') promises.push(getOrCreateFetch(`/${path}`, `/${path}`));
       const pathUrl = rootPath.replace(/\/$/, `/${path}`);
       promises.push(getOrCreateFetch(pathUrl, path));
     }
