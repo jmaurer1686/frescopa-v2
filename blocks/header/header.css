@@ -1464,6 +1464,26 @@ body header nav .nav-tools .nav-language {
   cursor: pointer;
 }
 
+/* keep the full menu (incl. Business) clear of the language picker */
+@media (min-width: 900px) and (max-width: 1799px) {
+  header nav .nav-sections .default-content-wrapper>ul>li,
+  header nav .nav-sections .nav-drop {
+    padding: 0 6px;
+  }
+
+  header nav .nav-sections .default-content-wrapper>ul>li>a,
+  header nav .nav-sections .default-content-wrapper>ul>li>p>a {
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+  }
+
+  body header nav .nav-tools .nav-language {
+    margin-right: 0;
+    padding: 0 22px 0 10px;
+    font-size: 1.2rem;
+  }
+}
+
 body header nav .nav-tools .nav-language:hover,
 body header nav .nav-tools .nav-language:focus-visible {
   border-color: var(--amber);
